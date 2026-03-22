@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>The Artist Club | Kurdish & International Cuisine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s;
+    }
+
+    :root {
+      --bg-body: #fef7e8;
+      --bg-surface: #ffffffdd;
+      --bg-card: #fff;
+      --text-primary: #1e1b1a;
+      --text-secondary: #4a3b2f;
+      --accent: #c25b2e;
+      --accent-hover: #a24722;
+      --border: #e2cfb3;
+      --shadow: 0 12px 28px rgba(0,0,0,0.08);
+      --navbar-bg: #fff6ed;
+      --footer-bg: #f2e3d4;
+      --category-btn: #f0e3d4;
+      --category-btn-active: #c25b2e;
+      --admin-panel: #fff5eb;
+      --subfilter-bg: #e9ddce;
+    }
+
+    body.dark {
+      --bg-body: #121212;
+      --bg-surface: #1e1e1edd;
+      --bg-card: #2c2c2c;
+      --text-primary: #f0ede8;
+      --text-secondary: #cfcdc4;
+      --accent: #e07a42;
+      --accent-hover: #c25b2e;
+      --border: #3e3a35;
+      --navbar-bg: #1f1b17;
+      --footer-bg: #1e1915;
+      --category-btn: #2a2622;
+      --category-btn-active: #e07a42;
+      --admin-panel: #25201c;
+      --subfilter-bg: #2f2a24;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-image: url('https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg?auto=compress&cs=tinysrgb&w=1600');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center 30%;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .main-overlay {
+      background-color: var(--bg-surface);
+      backdrop-filter: blur(3px);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem;
+    }
+
+    /* navbar */
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      background: var(--navbar-bg);
+      padding: 1rem 1.5rem;
+      border-radius: 48px;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .logo h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), #b85c1a);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .logo p {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .lang-btn, .theme-toggle {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.8rem;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+    .lang-btn:hover, .theme-toggle:hover {
+      transform: translateY(-2px);
+      background: var(--accent);
+      color: white;
+    }
+
+    /* category filters */
+    .category-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1.5rem 0 1rem;
+    }
+    .cat-btn {
+      background: var(--category-btn);
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    /* subcategory filter (for alcohol sizes) */
+    .sub-filter-container {
+      margin: 0.5rem 0 1.5rem;
+      display: none;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .sub-filter-container.show {
+      display: flex;
+    }
+    .sub-btn {
+      background: var(--subfilter-bg);
+      border: none;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+    .sub-btn.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    /* menu grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin: 1.5rem 0;
+    }
+    .menu-card {
+      background: var(--bg-card);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease;
+      border: 1px solid var(--border);
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+    }
+    .card-img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      background: #d9c5ae;
+    }
+    .card-content {
+      padding: 1rem;
+    }
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .price {
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin: 0.5rem 0;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+      align-items: center;
+    }
+    .category-badge, .size-badge {
+      display: inline-block;
+      background: var(--category-btn);
+      border-radius: 40px;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+    .size-badge {
+      background: var(--accent);
+      color: white;
+    }
+    .admin-delete {
+      background: #aa2e2e;
+      border: none;
+      color: white;
+      border-radius: 30px;
+      padding: 4px 12px;
+      font-size: 0.7rem;
+      cursor: pointer;
+      margin-top: 0.6rem;
+      display: inline-block;
+    }
+
+    /* admin panel */
+    .admin-panel {
+      background: var(--admin-panel);
+      border-radius: 32px;
+      padding: 1.5rem;
+      margin: 2rem 0;
+      border: 1px solid var(--accent);
+      box-shadow: var(--shadow);
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+    .btn-primary {
+      background: var(--accent);
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+    }
+    .logout-btn {
+      background: #6c4e3e;
+      margin-left: 1rem;
+    }
+    h2, h3 {
+      margin-bottom: 1rem;
+    }
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      padding: 1.2rem;
+      background: var(--footer-bg);
+      border-radius: 40px;
+      font-size: 0.75rem;
+    }
+
+    /* discreet admin button */
+    .secret-admin-btn {
+      position: fixed;
+      bottom: 15px;
+      right: 15px;
+      background: rgba(0,0,0,0.2);
+      color: var(--text-primary);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.4;
+    }
+    .secret-admin-btn:hover {
+      opacity: 1;
+      background: var(--accent);
+      color: white;
+    }
+
+    /* modal */
+    .login-modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .modal-card {
+      background: var(--bg-card);
+      padding: 2rem;
+      border-radius: 40px;
+      width: 90%;
+      max-width: 380px;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      .container { padding: 1rem; }
+      .navbar { flex-direction: column; align-items: stretch; text-align: center; }
+      .logo h1 { font-size: 1.4rem; }
+      .cat-btn, .lang-btn { font-size: 0.75rem; padding: 0.4rem 0.9rem; }
+      .card-title { font-size: 1.2rem; }
+    }
+    i { margin-right: 5px; }
+  </style>
+</head>
+<body>
+<div class="main-overlay">
+  <div class="container">
+    <!-- Navbar -->
+    <div class="navbar">
+      <div class="logo">
+        <h1>🎨 THE ARTIST CLUB</h1>
+        <p data-i18n="tagline">Kurdish Flavors • Grill • Premium Spirits</p>
+      </div>
+      <div class="controls">
+        <div class="lang-switch">
+          <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
+          <button class="lang-btn" data-lang="ku">🏴󠁧󠁢󠁫󠁤󠁿 KU</button>
+          <button class="lang-btn" data-lang="ar">🇮🇶 AR</button>
+        </div>
+        <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+      </div>
+    </div>
+
+    <!-- Category filters (dynamic, will be filled by JS) -->
+    <div class="category-filters" id="categoryFilters"></div>
+
+    <!-- Subcategory filter (for alcohol sizes) -->
+    <div id="subFilterContainer" class="sub-filter-container">
+      <button class="sub-btn active" data-size="all">All</button>
+      <button class="sub-btn" data-size="quarter">¼ Bottle</button>
+      <button class="sub-btn" data-size="half">½ Bottle</button>
+      <button class="sub-btn" data-size="full">Full Bottle</button>
+    </div>
+
+    <!-- Menu Grid -->
+    <div id="menuContainer" class="menu-grid"></div>
+
+    <!-- Admin Panel (hidden initially) -->
+    <div id="adminPanel" style="display: none;" class="admin-panel">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+        <h2><i class="fas fa-crown"></i> <span data-i18n="admin_panel">Owner Panel</span></h2>
+        <button id="logoutAdminBtn" class="btn-primary logout-btn"><i class="fas fa-sign-out-alt"></i> <span data-i18n="logout">Logout</span></button>
+      </div>
+      <h3 data-i18n="add_new_item">➕ Add New Item</h3>
+      <div class="form-group">
+        <select id="itemCategory"></select>
+      </div>
+      <div class="form-group">
+        <input type="text" id="itemName" placeholder="Item name" data-i18n-placeholder="item_name_ph">
+      </div>
+      <div class="form-group">
+        <input type="text" id="itemPrice" placeholder="Price" data-i18n-placeholder="price_ph">
+      </div>
+      <div class="form-group">
+        <textarea id="itemDesc" rows="2" placeholder="Description" data-i18n-placeholder="desc_ph"></textarea>
+      </div>
+      <div class="form-group" id="sizeGroup" style="display:none;">
+        <select id="itemSize">
+          <option value="">No size</option>
+          <option value="quarter">¼ Bottle</option>
+          <option value="half">½ Bottle</option>
+          <option value="full">Full Bottle</option>
+        </select>
+        <small data-i18n="size_note">Select bottle size for spirits</small>
+      </div>
+      <div class="form-group">
+        <label data-i18n="upload_photo">📸 Photo:</label>
+        <input type="file" id="itemImageFile" accept="image/*">
+      </div>
+      <button id="addItemBtn" class="btn-primary"><i class="fas fa-plus-circle"></i> <span data-i18n="add_item_btn">Add to Menu</span></button>
+    </div>
+
+    <footer>
+      <p>🎭 The Artist Club — Where tradition meets artistry. 🥩🍸</p>
+    </footer>
+  </div>
+</div>
+
+<!-- Discreet admin button -->
+<button id="secretAdminBtn" class="secret-admin-btn" title="Owner access"><i class="fas fa-lock"></i></button>
+
+<script>
+  // ------------------- MULTI LANGUAGE DICTIONARY (full) -------------------
+  const translations = {
+    en: {
+      tagline: "Kurdish Flavors • Grill • Premium Spirits",
+      admin_panel: "🎨 Owner Panel",
+      add_new_item: "➕ Add New Item",
+      add_item_btn: "Add to Menu",
+      logout: "Logout",
+      item_name_ph: "Item name",
+      price_ph: "Price (e.g., $14.90)",
+      desc_ph: "Description",
+      upload_photo: "📸 Upload Photo:",
+      size_note: "Select bottle size for spirits",
+      delete_item: "Delete",
+      no_items: "No items in this category.",
+      size_half: "½ Bottle",
+      size_full: "Full Bottle",
+      // Category names
+      cat_all: "All",
+      cat_main: "Main dishes",
+      cat_side: "Side dishes",
+      cat_vegetables: "Vegetables",
+      cat_salad: "Salad",
+      cat_kurdish: "Kurdish food",
+      cat_grill: "Grill",
+      cat_whiskey: "Whiskey",
+      cat_gin: "Gin",
+      cat_beer: "Beer",
+      cat_wine: "Wine",
+      cat_vodka: "Vodka",
+      cat_araq: "Araq",
+      cat_hookah: "Hookah",
+      cat_juice: "Juice"
+    },
+    ku: {
+      tagline: "چێشتی کوردی • گڕڵ • مشروبات",
+      admin_panel: "پانێڵی خاوەن",
+      add_new_item: "➕ زیادکردنی بەرهەمی نوێ",
+      add_item_btn: "زیادکردن",
+      logout: "دەرچوون",
+      item_name_ph: "ناوی خواردن",
+      price_ph: "نرخ (بۆ نموونە ١٢ دۆلار)",
+      desc_ph: "پێناسە",
+      upload_photo: "📸 وێنە باربکە:",
+      size_note: "قەبارەی بوتڵ دیاری بکە",
+      delete_item: "سڕینەوە",
+      no_items: "هیچ بەرهەمێک لەم پۆلەدا نییە.",
+      size_half: "١/٢ بوتڵ",
+      size_full: "بوتڵی تەواو",
+      cat_all: "هەموو",
+      cat_main: "خواردنی سەرەکی",
+      cat_side: "مقەبیلات",
+      cat_vegetables: "سەوزەوات",
+      cat_salad: "زەڵاتە",
+      cat_kurdish: "خواردنی کوردی",
+      cat_grill: "گڕیڵ",
+      cat_whiskey: "ویسکی",
+      cat_gin: "جین",
+      cat_beer: "بیرە",
+      cat_wine: "شەراب",
+      cat_vodka: "ڤۆدکا",
+      cat_araq: "عارەق",
+      cat_hookah: "نێرگەلە",
+      cat_juice: "شەربەت"
+    },
+    ar: {
+      tagline: "نكهات كردية • مشاوي • مشروبات روحية",
+      admin_panel: "لوحة المالك",
+      add_new_item: "➕ إضافة عنصر جديد",
+      add_item_btn: "إضافة للقائمة",
+      logout: "تسجيل خروج",
+      item_name_ph: "اسم الصنف",
+      price_ph: "السعر (مثلاً ١٢.٩٩ $)",
+      desc_ph: "الوصف",
+      upload_photo: "📸 رفع صورة:",
+      size_note: "اختر حجم الزجاجة للمشروبات",
+      delete_item: "حذف",
+      no_items: "لا توجد عناصر في هذه الفئة.",
+      size_half: "½ زجاجة",
+      size_full: "زجاجة كاملة",
+      cat_all: "الكل",
+      cat_main: "أطباق رئيسية",
+      cat_side: "أطباق جانبية",
+      cat_vegetables: "خضروات",
+      cat_salad: "سلطات",
+      cat_kurdish: "طعام كردي",
+      cat_grill: "مشاوي",
+      cat_whiskey: "ويسكي",
+      cat_gin: "جين",
+      cat_beer: "بيرة",
+      cat_wine: "نبيذ",
+      cat_vodka: "فودكا",
+      cat_araq: "عرق",
+      cat_hookah: "شيشة",
+      cat_juice: "عصائر"
+    }
+  };
+
+  // Category order (as requested)
+  const categoryOrder = [
+    "all", "main", "side", "vegetables", "salad", "kurdish", "grill",
+    "whiskey", "gin", "beer", "wine", "vodka", "araq", "hookah", "juice"
+  ];
+
+  let currentLang = "en";
+  let currentCategory = "all";
+  let currentSizeFilter = "all";
+  let adminLoggedIn = false;
+  let menuItems = [];
+
+  // ---------- DEFAULT MENU (with separate Vegetables and Salad) ----------
+  const defaultItems = [
+    // Main dishes
+    { id: "m1", category: "main", name: "Grilled Lamb Chops", price: "$28.90", description: "Marinated with herbs, served with rice", image: "https://picsum.photos/id/108/300/180", size: "" },
+    { id: "m2", category: "main", name: "Chicken Shawarma Plate", price: "$15.90", description: "Tender chicken, garlic sauce, fries", image: "https://picsum.photos/id/106/300/180", size: "" },
+    // Side dishes
+    { id: "s1", category: "side", name: "Spicy Potatoes", price: "$5.50", description: "Crispy with herbs", image: "https://picsum.photos/id/127/300/180", size: "" },
+    { id: "s2", category: "side", name: "Grilled Vegetables", price: "$6.90", description: "Zucchini, peppers, onion", image: "https://picsum.photos/id/110/300/180", size: "" },
+    // Vegetables (separate)
+    { id: "v1", category: "vegetables", name: "Grilled Asparagus", price: "$7.50", description: "With lemon butter", image: "https://picsum.photos/id/130/300/180", size: "" },
+    { id: "v2", category: "vegetables", name: "Sautéed Mushrooms", price: "$6.50", description: "Garlic & herbs", image: "https://picsum.photos/id/96/300/180", size: "" },
+    // Salad (separate)
+    { id: "sal1", category: "salad", name: "Fattoush", price: "$7.50", description: "Mixed greens, toasted pita, sumac", image: "https://picsum.photos/id/127/300/180", size: "" },
+    { id: "sal2", category: "salad", name: "Tabbouleh", price: "$6.90", description: "Parsley, mint, bulgur, tomato", image: "https://picsum.photos/id/155/300/180", size: "" },
+    // Kurdish food
+    { id: "k1", category: "kurdish", name: "Kurdish Dolma", price: "$14.90", description: "Stuffed grape leaves, rice, herbs", image: "https://picsum.photos/id/155/300/180", size: "" },
+    { id: "k2", category: "kurdish", name: "Biryani (Kurdish style)", price: "$16.90", description: "Spiced rice with lamb", image: "https://picsum.photos/id/157/300/180", size: "" },
+    // Grill
+    { id: "g1", category: "grill", name: "Mixed Grill Platter", price: "$34.90", description: "Adana, shish, chicken wings", image: "https://picsum.photos/id/130/300/180", size: "" },
+    { id: "g2", category: "grill", name: "Grilled Salmon", price: "$24.50", description: "Lemon butter sauce", image: "https://picsum.photos/id/133/300/180", size: "" },
+    // Whiskey (with sizes)
+    { id: "w1", category: "whiskey", name: "Johnnie Walker Black", price: "$45.00", description: "12yr blended scotch", image: "https://picsum.photos/id/124/300/180", size: "full" },
+    { id: "w2", category: "whiskey", name: "Jameson", price: "$24.00", description: "Irish whiskey", image: "https://picsum.photos/id/26/300/180", size: "half" },
+    { id: "w3", category: "whiskey", name: "Jack Daniel's", price: "$14.00", description: "Tennessee whiskey", image: "https://picsum.photos/id/169/300/180", size: "quarter" },
+    // Gin
+    { id: "gn1", category: "gin", name: "Bombay Sapphire", price: "$48.00", description: "Premium gin", image: "https://picsum.photos/id/155/300/180", size: "full" },
+    { id: "gn2", category: "gin", name: "Gordon's", price: "$22.00", description: "Classic London dry", image: "https://picsum.photos/id/157/300/180", size: "half" },
+    // Beer
+    { id: "b1", category: "beer", name: "Heineken", price: "$6.00", description: "Bottle 330ml", image: "https://picsum.photos/id/124/300/180", size: "" },
+    { id: "b2", category: "beer", name: "Local Ale", price: "$5.00", description: "Draft", image: "https://picsum.photos/id/26/300/180", size: "" },
+    // Wine
+    { id: "wi1", category: "wine", name: "Cabernet Sauvignon", price: "$42.00", description: "Chilean red", image: "https://picsum.photos/id/29/300/180", size: "full" },
+    { id: "wi2", category: "wine", name: "Sauvignon Blanc", price: "$24.00", description: "Crisp white", image: "https://picsum.photos/id/30/300/180", size: "half" },
+    // Vodka
+    { id: "vodd1", category: "vodka", name: "Absolut", price: "$38.00", description: "Swedish vodka", image: "https://picsum.photos/id/155/300/180", size: "full" },
+    { id: "vodd2", category: "vodka", name: "Smirnoff", price: "$20.00", description: "Smooth", image: "https://picsum.photos/id/157/300/180", size: "half" },
+    // Araq
+    { id: "a1", category: "araq", name: "Arak Razzouk", price: "$45.00", description: "Anise spirit", image: "https://picsum.photos/id/169/300/180", size: "full" },
+    { id: "a2", category: "araq", name: "Arak El Massaya", price: "$24.00", description: "Triple distilled", image: "https://picsum.photos/id/124/300/180", size: "half" },
+    // Hookah
+    { id: "h1", category: "hookah", name: "Double Apple", price: "$22.00", description: "Classic", image: "https://picsum.photos/id/124/300/180", size: "" },
+    { id: "h2", category: "hookah", name: "Watermelon Mint", price: "$24.00", description: "Refreshing", image: "https://picsum.photos/id/26/300/180", size: "" },
+    // Juice
+    { id: "j1", category: "juice", name: "Fresh Orange Juice", price: "$4.50", description: "Squeezed", image: "https://picsum.photos/id/20/300/180", size: "" },
+    { id: "j2", category: "juice", name: "Mint Lemonade", price: "$5.00", description: "Homemade", image: "https://picsum.photos/id/169/300/180", size: "" }
+  ];
+
+  function loadItems() {
+    const stored = localStorage.getItem("artistclub_menu_v3");
+    if (stored) {
+      menuItems = JSON.parse(stored);
+    } else {
+      menuItems = [...defaultItems];
+      saveItems();
+    }
+  }
+  function saveItems() { localStorage.setItem("artistclub_menu_v3", JSON.stringify(menuItems)); }
+
+  function addMenuItem(category, name, price, description, imageDataUrl, size = "") {
+    const newId = Date.now() + "_" + Math.random().toString(36);
+    menuItems.push({ id: newId, category, name: name.trim(), price: price.trim(), description: description.trim(), image: imageDataUrl || "https://picsum.photos/id/30/300/180", size: size });
+    saveItems();
+    renderMenu();
+  }
+  function deleteItemById(id) {
+    menuItems = menuItems.filter(item => item.id !== id);
+    saveItems();
+    renderMenu();
+  }
+
+  const alcoholCategories = ["whiskey", "gin", "vodka", "wine", "araq"];
+  function isAlcoholCategory(cat) { return alcoholCategories.includes(cat); }
+
+  function renderMenu() {
+    let filtered = menuItems;
+    if (currentCategory !== "all") {
+      filtered = filtered.filter(item => item.category === currentCategory);
+    }
+    if (currentSizeFilter !== "all" && isAlcoholCategory(currentCategory)) {
+      filtered = filtered.filter(item => item.size === currentSizeFilter);
+    }
+
+    const container = document.getElementById("menuContainer");
+    if (filtered.length === 0) {
+      container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:2rem;"><i class="fas fa-utensils"></i> ${translations[currentLang].no_items}</div>`;
+      return;
+    }
+    container.innerHTML = filtered.map(item => `
+      <div class="menu-card" data-id="${item.id}">
+        <img class="card-img" src="${item.image}" alt="${item.name}" onerror="this.src='https://picsum.photos/id/145/300/180'">
+        <div class="card-content">
+          <div class="card-title">
+            <span>${escapeHtml(item.name)}</span>
+            <span class="price">${escapeHtml(item.price)}</span>
+          </div>
+          <div class="desc">${escapeHtml(item.description)}</div>
+          <div class="meta">
+            <span class="category-badge">${getCategoryTranslation(item.category)}</span>
+            ${item.size ? `<span class="size-badge">${getSizeTranslation(item.size)}</span>` : ''}
+          </div>
+          ${adminLoggedIn ? `<button class="admin-delete" data-id="${item.id}"><i class="fas fa-trash-alt"></i> ${translations[currentLang].delete_item}</button>` : ''}
+        </div>
+      </div>
+    `).join('');
+    if (adminLoggedIn) {
+      document.querySelectorAll('.admin-delete').forEach(btn => {
+        btn.addEventListener('click', (e) => { e.stopPropagation(); deleteItemById(btn.getAttribute('data-id')); });
+      });
+    }
+  }
+
+  function getCategoryTranslation(cat) {
+    const keyMap = {
+      main: "cat_main", side: "cat_side", vegetables: "cat_vegetables", salad: "cat_salad",
+      kurdish: "cat_kurdish", grill: "cat_grill", whiskey: "cat_whiskey", gin: "cat_gin",
+      beer: "cat_beer", wine: "cat_wine", vodka: "cat_vodka", araq: "cat_araq",
+      hookah: "cat_hookah", juice: "cat_juice"
+    };
+    return translations[currentLang][keyMap[cat]] || cat;
+  }
+  function getSizeTranslation(s) {
+    if (s === "quarter") return translations[currentLang].size_quarter;
+    if (s === "half") return translations[currentLang].size_half;
+    if (s === "full") return translations[currentLang].size_full;
+    return "";
+  }
+  function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+  // Build category buttons dynamically
+  function buildCategoryButtons() {
+    const container = document.getElementById("categoryFilters");
+    container.innerHTML = "";
+    categoryOrder.forEach(cat => {
+      const btn = document.createElement("button");
+      btn.className = "cat-btn" + (cat === currentCategory ? " active" : "");
+      btn.setAttribute("data-cat", cat);
+      // text will be set in applyLanguage
+      btn.innerText = cat === "all" ? translations[currentLang].cat_all : translations[currentLang][`cat_${cat}`];
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCategory = cat;
+        updateSubfilterVisibility();
+        renderMenu();
+      });
+      container.appendChild(btn);
+    });
+  }
+
+  // Update subfilter visibility based on current category
+  function updateSubfilterVisibility() {
+    const container = document.getElementById("subFilterContainer");
+    if (isAlcoholCategory(currentCategory)) {
+      container.classList.add("show");
+      // reset size filter
+      currentSizeFilter = "all";
+      document.querySelectorAll('.sub-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelector('.sub-btn[data-size="all"]').classList.add('active');
+      renderMenu();
+    } else {
+      container.classList.remove("show");
+      currentSizeFilter = "all";
+      renderMenu();
+    }
+  }
+
+  function setupSubFilters() {
+    document.querySelectorAll('.sub-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!isAlcoholCategory(currentCategory)) return;
+        document.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentSizeFilter = btn.getAttribute('data-size');
+        renderMenu();
+      });
+    });
+  }
+
+  function applyLanguage() {
+    // Update all data-i18n elements
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (translations[currentLang][key]) el.innerText = translations[currentLang][key];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (translations[currentLang][key]) el.placeholder = translations[currentLang][key];
+    });
+    // Update category buttons text
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      const cat = btn.getAttribute('data-cat');
+      if (cat === "all") btn.innerText = translations[currentLang].cat_all;
+      else btn.innerText = translations[currentLang][`cat_${cat}`];
+    });
+    // Update admin panel category dropdown options
+    const catSelect = document.getElementById('itemCategory');
+    if (catSelect) {
+      const currentVal = catSelect.value;
+      catSelect.innerHTML = "";
+      categoryOrder.filter(c => c !== "all").forEach(cat => {
+        const option = document.createElement("option");
+        option.value = cat;
+        option.innerText = translations[currentLang][`cat_${cat}`];
+        catSelect.appendChild(option);
+      });
+      catSelect.value = currentVal;
+    }
+    // Update subfilter button texts (size labels)
+    document.querySelectorAll('.sub-btn').forEach(btn => {
+      const size = btn.getAttribute('data-size');
+      if (size === "all") btn.innerText = translations[currentLang].cat_all;
+      else if (size === "quarter") btn.innerText = translations[currentLang].size_quarter;
+      else if (size === "half") btn.innerText = translations[currentLang].size_half;
+      else if (size === "full") btn.innerText = translations[currentLang].size_full;
+    });
+    // Update size dropdown in admin
+    const sizeSelect = document.getElementById('itemSize');
+    if (sizeSelect) {
+      const sizeOptions = sizeSelect.options;
+      for (let i = 0; i < sizeOptions.length; i++) {
+        const val = sizeOptions[i].value;
+        if (val === "quarter") sizeOptions[i].text = translations[currentLang].size_quarter;
+        else if (val === "half") sizeOptions[i].text = translations[currentLang].size_half;
+        else if (val === "full") sizeOptions[i].text = translations[currentLang].size_full;
+      }
+    }
+    renderMenu();
+  }
+
+  // dark mode
+  function initDarkMode() { if(localStorage.getItem('theme')==='dark') document.body.classList.add('dark'); }
+  function toggleDarkMode() { document.body.classList.toggle('dark'); localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light'); }
+
+  // Admin login modal
+  function showLoginModal() {
+    const modal = document.createElement('div'); modal.className = 'login-modal';
+    modal.innerHTML = `<div class="modal-card"><h3>🔐 Owner Access</h3><div class="form-group"><input type="text" id="loginUsername" placeholder="Username"></div><div class="form-group"><input type="password" id="loginPassword" placeholder="Password"></div><button id="submitLoginBtn" class="btn-primary">Login</button><button id="closeModalBtn" style="margin-left:1rem;" class="btn-primary">Cancel</button><div id="loginError" style="margin-top:0.7rem; color:#e07a42;"></div></div>`;
+    document.body.appendChild(modal);
+    const submit = () => {
+      if(document.getElementById('loginUsername').value === "Rawa" && document.getElementById('loginPassword').value === "0503") {
+        adminLoggedIn = true;
+        document.getElementById('adminPanel').style.display = 'block';
+        modal.remove();
+        renderMenu();
+      } else { document.getElementById('loginError').innerText = "Invalid credentials"; }
+    };
+    modal.querySelector('#submitLoginBtn').onclick = submit;
+    modal.querySelector('#closeModalBtn').onclick = () => modal.remove();
+    modal.querySelector('#loginPassword').addEventListener('keypress', e => { if(e.key === 'Enter') submit(); });
+  }
+  function logoutAdmin() { adminLoggedIn = false; document.getElementById('adminPanel').style.display = 'none'; renderMenu(); }
+
+  function toggleSizeField() {
+    const cat = document.getElementById('itemCategory').value;
+    const sizeGroup = document.getElementById('sizeGroup');
+    sizeGroup.style.display = alcoholCategories.includes(cat) ? 'block' : 'none';
+  }
+
+  function getImageDataUrl(file) { return new Promise(resolve => { if(!file) resolve(null); const r = new FileReader(); r.onload = e => resolve(e.target.result); r.readAsDataURL(file); }); }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadItems();
+    initDarkMode();
+    buildCategoryButtons();
+    setupSubFilters();
+    applyLanguage();
+
+    document.getElementById('themeToggle').addEventListener('click', toggleDarkMode);
+    document.getElementById('secretAdminBtn').addEventListener('click', () => { if(adminLoggedIn) logoutAdmin(); else showLoginModal(); });
+    document.getElementById('logoutAdminBtn')?.addEventListener('click', logoutAdmin);
+    document.getElementById('itemCategory').addEventListener('change', toggleSizeField);
+    document.getElementById('addItemBtn').addEventListener('click', async () => {
+      if(!adminLoggedIn) return;
+      const category = document.getElementById('itemCategory').value;
+      const name = document.getElementById('itemName').value.trim();
+      const price = document.getElementById('itemPrice').value.trim();
+      const desc = document.getElementById('itemDesc').value.trim();
+      const size = alcoholCategories.includes(category) ? document.getElementById('itemSize').value : "";
+      const file = document.getElementById('itemImageFile').files[0];
+      const imgData = file ? await getImageDataUrl(file) : null;
+      if(!name || !price) { alert("Please fill name and price"); return; }
+      addMenuItem(category, name, price, desc, imgData, size);
+      document.getElementById('itemName').value = ''; document.getElementById('itemPrice').value = ''; document.getElementById('itemDesc').value = ''; document.getElementById('itemImageFile').value = '';
+      if(alcoholCategories.includes(category)) document.getElementById('itemSize').value = '';
+    });
+
+    // Language switcher
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentLang = btn.getAttribute('data-lang');
+        applyLanguage();
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        // rebuild category buttons to keep text fresh
+        buildCategoryButtons();
+        // reattach category click events after rebuild
+        document.querySelectorAll('.cat-btn').forEach(btn2 => {
+          btn2.addEventListener('click', (e) => {
+            document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+            btn2.classList.add("active");
+            currentCategory = btn2.getAttribute("data-cat");
+            updateSubfilterVisibility();
+            renderMenu();
+          });
+        });
+        updateSubfilterVisibility();
+        renderMenu();
+      });
+      if(btn.getAttribute('data-lang') === 'en') btn.classList.add('active');
+    });
+
+    updateSubfilterVisibility();
+    renderMenu();
+    toggleSizeField();
+  });
+</script>
+</body>
+</html>
